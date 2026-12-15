@@ -1,12 +1,12 @@
 # r1g0d.github.io
 
-Portfólio interativo de **João Victor Rigo (r1g0d)**, Analista de Segurança da Informação Jr. | Pentester | Red Team, de Franca, SP.
+Portfólio interativo | Analista de Segurança da Informação Jr. | Pentester | Red Team
 
 **Acesse:** https://r1g00d.github.io
 
 ## Sobre
 
-Profissional em transição para Segurança da Informação e Pentest, com 2 anos de experiência em infraestrutura crítica, redes, hardening e resposta a incidentes. Graduando em Engenharia de Software e criador do TR1GG3R SIEM, com foco em identificação de vulnerabilidades web, análise de logs e defesa ativa.
+Profissional em transição para Segurança da Informação e Pentest, com   2 anos de experiência em infraestrutura crítica, redes, hardening e resposta a incidentes. Graduando em Engenharia de Software e criador do TR1GG3R SIEM, com foco em identificação de vulnerabilidades web, análise de logs e defesa ativa.
 
 ## O que tem aqui
 
