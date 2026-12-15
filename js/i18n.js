@@ -153,7 +153,17 @@ window.STATIC_I18N = {
     "Fechar": "Close",
     "@Fechar": "Close",
     "Seu nome e e-mail passam pelo serviço de formulário web3forms e chegam só à minha caixa de entrada. Uso apenas para enviar o currículo e apago seus dados em até 24 horas.": "Your name and e-mail go through the web3forms form service and reach only my inbox. I use them only to send the resume and delete your data within 24 hours.",
-    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacy: the resume is not public, because of the LGPD. Whoever asks for it gives a name and e-mail, used only to send it and deleted within 24 hours. The site uses no analytics."
+    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacy: the resume is not public, because of the LGPD. Whoever asks for it gives a name and e-mail, used only to send it and deleted within 24 hours. The site uses no analytics.",
+    "Open source · MIT": "Open source · MIT",
+    "Suas notas em Markdown num mapa 3D: cada projeto é um buraco negro, as pastas giram em volta dele e cada nota é uma estrela ou um planeta, ligadas pelos <code>[[links]]</code> que você já escreve.": "Your Markdown notes on a 3D map: each project is a black hole, folders orbit it and each note is a star or a planet, linked by the <code>[[links]]</code> you already write.",
+    "Privacidade": "Privacy",
+    "Faz": "Does",
+    "Um arquivo HTML que roda no navegador. Sem servidor, sem conexão externa e sem analytics.": "One HTML file that runs in the browser. No server, no external connection and no analytics.",
+    "Busca, edição, projetos, lixeira, revisão de links quebrados, exportação só de leitura e modo TV.": "Search, editing, projects, trash, broken-link review, read-only export and TV mode.",
+    "JavaScript, Three.js, PWA. PT, EN e ES.": "JavaScript, Three.js, PWA. PT, EN and ES.",
+    "Abrir o app": "Open the app",
+    "Abrir conexão": "Open connection",
+    "enviado por e-mail (LGPD)": "sent by e-mail (LGPD)"
   },
 
   es: {
@@ -303,6 +313,16 @@ window.STATIC_I18N = {
     "Fechar": "Cerrar",
     "@Fechar": "Cerrar",
     "Seu nome e e-mail passam pelo serviço de formulário web3forms e chegam só à minha caixa de entrada. Uso apenas para enviar o currículo e apago seus dados em até 24 horas.": "Tu nombre y e-mail pasan por el servicio de formularios web3forms y llegan solo a mi bandeja de entrada. Los uso solo para enviar el currículum y borro tus datos en hasta 24 horas.",
-    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacidad: el currículum no es público, por la LGPD. Quien lo pide informa nombre y e-mail, usados solo para enviarlo y borrados en hasta 24 horas. El sitio no usa analytics."
+    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacidad: el currículum no es público, por la LGPD. Quien lo pide informa nombre y e-mail, usados solo para enviarlo y borrados en hasta 24 horas. El sitio no usa analytics.",
+    "Open source · MIT": "Código abierto · MIT",
+    "Suas notas em Markdown num mapa 3D: cada projeto é um buraco negro, as pastas giram em volta dele e cada nota é uma estrela ou um planeta, ligadas pelos <code>[[links]]</code> que você já escreve.": "Tus notas en Markdown en un mapa 3D: cada proyecto es un agujero negro, las carpetas giran a su alrededor y cada nota es una estrella o un planeta, unidas por los <code>[[links]]</code> que ya escribes.",
+    "Privacidade": "Privacidad",
+    "Faz": "Hace",
+    "Um arquivo HTML que roda no navegador. Sem servidor, sem conexão externa e sem analytics.": "Un archivo HTML que corre en el navegador. Sin servidor, sin conexión externa y sin analytics.",
+    "Busca, edição, projetos, lixeira, revisão de links quebrados, exportação só de leitura e modo TV.": "Búsqueda, edición, proyectos, papelera, revisión de enlaces rotos, exportación de solo lectura y modo TV.",
+    "JavaScript, Three.js, PWA. PT, EN e ES.": "JavaScript, Three.js, PWA. PT, EN y ES.",
+    "Abrir o app": "Abrir la app",
+    "Abrir conexão": "Abrir conexión",
+    "enviado por e-mail (LGPD)": "enviado por e-mail (LGPD)"
   }
 };

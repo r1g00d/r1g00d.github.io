@@ -532,6 +532,7 @@
         "  cat missoes.log   " + L("experiência profissional", "work experience", "experiencia profesional"),
         "  ls findings/      " + L("projetos", "projects", "proyectos"),
         "  cat tr1gg3r       " + L("detalhe do TR1GG3R SIEM", "TR1GG3R SIEM details", "detalle de TR1GG3R SIEM"),
+        "  cat singularidade " + L("detalhe da Singularidade", "Singularidade details", "detalle de Singularidade"),
         "  cat portfolio     " + L("detalhe deste portfólio", "about this portfolio", "detalle de este portafolio"),
         "  nmap -sV r1g0d   " + L("skills", "skills", "habilidades"),
         "  certs             " + L("certificações e trilha", "certifications and learning path", "certificaciones y ruta"),
@@ -690,10 +691,11 @@
     "ls findings/"() {
       return [
         red("tr1gg3r") + "       " + L("IDS/WAF → SIEM em Python puro", "IDS/WAF → SIEM in pure Python", "IDS/WAF → SIEM en Python puro") + "      " + dim(L("severidade: alta", "severity: high", "severidad: alta")),
+        "singularidade " + L("notas num mapa 3D, open source (MIT)", "notes on a 3D map, open source (MIT)", "notas en un mapa 3D, código abierto (MIT)") + "   " + dim("open source"),
         "portfolio     " + L("este site, WAF simulado e mini CTF", "this site, simulated WAF and mini CTF", "este sitio, WAF simulado y mini CTF") + "   " + dim(L("severidade: média", "severity: medium", "severidad: media")),
         "solo-nativo   " + L("plataforma educacional (Unifran)", "educational platform (Unifran)", "plataforma educativa (Unifran)") + "   " + dim(L("severidade: informativa", "severity: informational", "severidad: informativa")),
         "",
-        dim(L("Use", "Use", "Usa")) + " cat tr1gg3r " + dim(L("ou veja", "or see", "o mira")) + ' <a href="#findings">' + L("a seção de projetos", "the projects section", "la sección de proyectos") + "</a>."
+        dim(L("Use", "Use", "Usa")) + " cat tr1gg3r "  + dim(L("ou veja", "or see", "o mira")) + ' <a href="#findings">' + L("a seção de projetos", "the projects section", "la sección de proyectos") + "</a>."
       ].join("\n");
     },
 
@@ -709,6 +711,22 @@
         "[OK]   " + L("0 dependências externas", "0 external dependencies", "0 dependencias externas"),
         "",
         '<a href="https://github.com/r1g00d/trigger_siem" target="_blank" rel="noopener">github.com/r1g00d/trigger_siem</a>'
+      ].join("\n");
+    },
+
+    "cat singularidade"() {
+      return [
+        L("Suas notas em Markdown num mapa 3D: cada projeto é um buraco negro,",
+          "Your Markdown notes on a 3D map: each project is a black hole,",
+          "Tus notas en Markdown en un mapa 3D: cada proyecto es un agujero negro,"),
+        L("cada nota é uma estrela ou um planeta, ligadas pelos [[links]].",
+          "each note is a star or a planet, linked by your [[links]].",
+          "cada nota es una estrella o un planeta, unidas por tus [[links]]."),
+        "[OK]   " + L("1 arquivo HTML, roda no navegador", "1 HTML file, runs in the browser", "1 archivo HTML, corre en el navegador"),
+        "[OK]   " + L("0 servidores, sem conexão externa, sem analytics", "0 servers, no external connection, no analytics", "0 servidores, sin conexión externa, sin analytics"),
+        "",
+        '<a href="https://r1g00d.github.io/singularidade/" target="_blank" rel="noopener">r1g00d.github.io/singularidade</a>',
+        '<a href="https://github.com/r1g00d/singularidade" target="_blank" rel="noopener">github.com/r1g00d/singularidade</a>'
       ].join("\n");
     },
 
@@ -814,14 +832,14 @@
 
     ls() {
       return isRoot()
-        ? 'findings/   missoes.log   tr1gg3r   portfolio   solo-nativo   <span class="t-red">/root/</span>'
-        : "findings/   missoes.log   tr1gg3r   portfolio   solo-nativo";
+        ? 'findings/   missoes.log   tr1gg3r   singularidade   portfolio   solo-nativo   <span class="t-red">/root/</span>'
+        : "findings/   missoes.log   tr1gg3r   singularidade   portfolio   solo-nativo";
     },
 
     "ls -a"() {
       return isRoot()
-        ? '.   ..   <span class="t-red">.shadow</span>   findings/   missoes.log   tr1gg3r   portfolio   solo-nativo   <span class="t-red">/root/</span>'
-        : '.   ..   <span class="t-red">.shadow</span>   findings/   missoes.log   tr1gg3r   portfolio   solo-nativo';
+        ? '.   ..   <span class="t-red">.shadow</span>   findings/   missoes.log   tr1gg3r   singularidade   portfolio   solo-nativo   <span class="t-red">/root/</span>'
+        : '.   ..   <span class="t-red">.shadow</span>   findings/   missoes.log   tr1gg3r   singularidade   portfolio   solo-nativo';
     },
     "ls -la"() { return COMMANDS["ls -a"](); },
 
@@ -897,7 +915,7 @@
     "cat missoes": "cat missoes.log", missoes: "cat missoes.log",
     "experiencia": "cat missoes.log", "experiência": "cat missoes.log", experience: "cat missoes.log",
     "ls findings": "ls findings/", findings: "ls findings/", projetos: "ls findings/", projects: "ls findings/", proyectos: "ls findings/",
-    "cat findings/tr1gg3r": "cat tr1gg3r", "cat findings/solo-nativo": "cat solo-nativo", "cat findings/portfolio": "cat portfolio",
+    "cat findings/tr1gg3r": "cat tr1gg3r", "cat findings/singularidade": "cat singularidade", "cat findings/solo-nativo": "cat solo-nativo", "cat findings/portfolio": "cat portfolio",
     nmap: "nmap -sv r1g0d", "nmap r1g0d": "nmap -sv r1g0d", skills: "nmap -sv r1g0d", habilidades: "nmap -sv r1g0d",
     curriculo: "cv", "currículo": "cv", resume: "cv", "currículum": "cv", curriculum: "cv", cls: "clear", contact: "contato", contacto: "contato", logout: "exit",
     cd: "cd ../", "cd ..": "cd ../", "..": "cd ../", "../": "cd ../",
@@ -1539,6 +1557,20 @@
       print(dim(L("Sessão anterior: " + found.length + "/3 flags encontradas.", "Previous session: " + found.length + "/3 flags found.", "Sesión anterior: " + found.length + "/3 flags encontradas.")));
     }
   }
+
+  /* barra de progresso de leitura no topo (some com "anim [OFF]" pelo CSS e não toca em nada além da largura) */
+  (function () {
+    const bar = $("#progress");
+    if (!bar) return;
+    const upd = () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    window.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  })();
 
   /* =========================================================
      16. PEDIDO DE CURRÍCULO (LGPD)
