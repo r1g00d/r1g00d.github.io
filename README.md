@@ -24,11 +24,11 @@ Passei dois anos sustentando infraestrutura corporativa: redes, hardening, incid
 - **Defesa:** hardening, políticas de segurança lógica, análise de logs, IDS/WAF, resposta a incidentes e gestão de crises.
 - **Redes e sistemas:** TCP/IP, DNS, DHCP, VPN, LAN/WLAN, Windows Server e Active Directory, PowerShell, Linux (Debian e Kali) e Bash.
 
-## Outros projetos
+## Projetos relacionados
 
 - **TR1GG3R SIEM:** IDS/WAF/SIEM em Python puro, só com stdlib e SQLite. Detecta SQL Injection, XSS, Path Traversal, brute force e scanners como sqlmap, nikto, hydra e nmap. Bane IP automaticamente, limita requisições, manda alerta por e-mail e gera relatórios. https://github.com/r1g00d/trigger_siem
-- **Singularidade:** ferramenta open source (MIT) que mostra suas notas em Markdown num mapa 3D. Roda no navegador, sem servidor. https://github.com/r1g00d/singularidade
-- **Este portfólio:** site estático com WAF simulado e mini CTF.
+- **Singularidade:** minha ferramenta open source (MIT) que transforma suas notas em Markdown num mapa 3D, onde cada projeto é um buraco negro. Roda no navegador, em um único arquivo HTML, sem servidor e sem mandar nada para a nuvem. https://github.com/r1g00d/singularidade
+- **Este portfólio:** o site que você está vendo, estático, com WAF simulado e mini CTF.
 
 ## Contato
 
@@ -48,10 +48,6 @@ js/main.js          boot, terminal, WAF, CTF e pedido de currículo
 js/i18n.js          textos em inglês e espanhol
 assets/             símbolo, fontes e textura
 ```
-
-## Rodar localmente
-
-Abra o `index.html` no navegador. Não precisa de servidor.
 
 ## Currículo
 
