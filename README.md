@@ -50,9 +50,9 @@ assets/             símbolo r1g0d e currículo em PDF
 
 Abra `index.html` no navegador. Não precisa de servidor.
 
-## Atualizar o currículo
+## Currículo
 
-Substitua `assets/curriculo.pdf` mantendo o mesmo nome.
+O PDF **não fica no repositório nem no site** (LGPD: tem dados pessoais). O botão "Solicitar currículo" abre um formulário, enviado pelo web3forms ao e-mail do dono, que responde com o PDF anexado. Não coloque o currículo em `assets/`.
 
 ---
 

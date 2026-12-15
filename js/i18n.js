@@ -15,8 +15,6 @@ window.STATIC_I18N = {
     "Projetos": "Projects",
     "Skills": "Skills",
     "Contato": "Contact",
-    "Baixar currículo": "Download resume",
-    "Baixar CV": "Get resume",
 
     "Red Team &amp; Pentester entry-level em formação. Dois anos dentro de infraestrutura corporativa, agora do outro lado do firewall.":
       "Entry-level Red Team &amp; Pentester in training. Two years inside corporate infrastructure, now on the other side of the firewall.",
@@ -121,8 +119,6 @@ window.STATIC_I18N = {
     "Porta 4444 aberta para vagas de Pentest Júnior, Red Team e AppSec. Disponível para entrevistas, desafios técnicos e novos projetos.":
       "Port 4444 is open for Junior Pentest, Red Team and AppSec roles. Available for interviews, technical challenges and new projects.",
 
-    "Privacidade: ao baixar o currículo, um aviso anônimo (origem do clique, progresso no CTF, idioma, tamanho da tela e site de origem) é enviado ao dono do site. Nenhum dado pessoal é coletado.":
-      "Privacy: when you download the resume, an anonymous notice (where you clicked, CTF progress, language, screen size and referring site) is sent to the site owner. No personal data is collected.",
 
     "SISTEMA COMPROMETIDO": "SYSTEM COMPROMISED",
     "Você leu o código-fonte, inspecionou o console e escalou privilégio para <strong>root@r1g0d</strong>. Mentalidade ofensiva comprovada na prática.":
@@ -142,7 +138,22 @@ window.STATIC_I18N = {
     "@Skills em formato de scan de portas": "Skills shown as a port scan",
     "@Clique: HACK THE PLANET!": "Click: HACK THE PLANET!",
     "@Voltar ao topo da página": "Back to top of page",
-    "@Voltar ao topo (cd ../)": "Back to top (cd ../)"
+    "@Voltar ao topo (cd ../)": "Back to top (cd ../)",
+    // pedido de currículo (LGPD)
+    "Solicitar currículo": "Request resume",
+    "Solicitar CV": "Request CV",
+    "Eu envio o PDF por e-mail em até 1 hora.": "I send the PDF by e-mail within 1 hour.",
+    "<strong>Por que o currículo não fica para download?</strong> Ele tem dados pessoais. Por respeito à LGPD (Lei 13.709/2018), eu não o deixo público no site: envio só a quem pedir.": "<strong>Why isn't the resume available to download?</strong> It contains personal data. In line with Brazil's data protection law (LGPD, Law 13,709/2018), I don't make it public on the site: I send it only to those who ask.",
+    "Nome": "Name",
+    "Empresa <span>(opcional)</span>": "Company <span>(optional)</span>",
+    "Para qual vaga? <span>(opcional)</span>": "Which role is it for? <span>(optional)</span>",
+    "Enviar pedido": "Send request",
+    "Cancelar": "Cancel",
+    "Pedido enviado": "Request sent",
+    "Fechar": "Close",
+    "@Fechar": "Close",
+    "Seu nome e e-mail passam pelo serviço de formulário web3forms e chegam só à minha caixa de entrada. Uso apenas para enviar o currículo e apago seus dados em até 24 horas.": "Your name and e-mail go through the web3forms form service and reach only my inbox. I use them only to send the resume and delete your data within 24 hours.",
+    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacy: the resume is not public, because of the LGPD. Whoever asks for it gives a name and e-mail, used only to send it and deleted within 24 hours. The site uses no analytics."
   },
 
   es: {
@@ -154,8 +165,6 @@ window.STATIC_I18N = {
     "Projetos": "Proyectos",
     "Skills": "Habilidades",
     "Contato": "Contacto",
-    "Baixar currículo": "Descargar currículum",
-    "Baixar CV": "Bajar CV",
 
     "Red Team &amp; Pentester entry-level em formação. Dois anos dentro de infraestrutura corporativa, agora do outro lado do firewall.":
       "Red Team &amp; Pentester entry-level en formación. Dos años dentro de infraestructura corporativa, ahora del otro lado del firewall.",
@@ -260,8 +269,6 @@ window.STATIC_I18N = {
     "Porta 4444 aberta para vagas de Pentest Júnior, Red Team e AppSec. Disponível para entrevistas, desafios técnicos e novos projetos.":
       "Puerto 4444 abierto para vacantes de Pentest Júnior, Red Team y AppSec. Disponible para entrevistas, desafíos técnicos y nuevos proyectos.",
 
-    "Privacidade: ao baixar o currículo, um aviso anônimo (origem do clique, progresso no CTF, idioma, tamanho da tela e site de origem) é enviado ao dono do site. Nenhum dado pessoal é coletado.":
-      "Privacidad: al descargar el currículum, se envía al dueño del sitio un aviso anónimo (origen del clic, progreso en el CTF, idioma, tamaño de pantalla y sitio de origen). No se recopilan datos personales.",
 
     "SISTEMA COMPROMETIDO": "SISTEMA COMPROMETIDO",
     "Você leu o código-fonte, inspecionou o console e escalou privilégio para <strong>root@r1g0d</strong>. Mentalidade ofensiva comprovada na prática.":
@@ -281,6 +288,21 @@ window.STATIC_I18N = {
     "@Skills em formato de scan de portas": "Habilidades en formato de escaneo de puertos",
     "@Clique: HACK THE PLANET!": "Clic: HACK THE PLANET!",
     "@Voltar ao topo da página": "Volver al inicio de la página",
-    "@Voltar ao topo (cd ../)": "Volver al inicio (cd ../)"
+    "@Voltar ao topo (cd ../)": "Volver al inicio (cd ../)",
+    // pedido de currículo (LGPD)
+    "Solicitar currículo": "Solicitar currículum",
+    "Solicitar CV": "Solicitar CV",
+    "Eu envio o PDF por e-mail em até 1 hora.": "Envío el PDF por e-mail en hasta 1 hora.",
+    "<strong>Por que o currículo não fica para download?</strong> Ele tem dados pessoais. Por respeito à LGPD (Lei 13.709/2018), eu não o deixo público no site: envio só a quem pedir.": "<strong>¿Por qué el currículum no se puede descargar?</strong> Contiene datos personales. En respeto a la ley brasileña de protección de datos (LGPD, Ley 13.709/2018), no lo dejo público en el sitio: lo envío solo a quien lo pida.",
+    "Nome": "Nombre",
+    "Empresa <span>(opcional)</span>": "Empresa <span>(opcional)</span>",
+    "Para qual vaga? <span>(opcional)</span>": "¿Para qué puesto? <span>(opcional)</span>",
+    "Enviar pedido": "Enviar solicitud",
+    "Cancelar": "Cancelar",
+    "Pedido enviado": "Solicitud enviada",
+    "Fechar": "Cerrar",
+    "@Fechar": "Cerrar",
+    "Seu nome e e-mail passam pelo serviço de formulário web3forms e chegam só à minha caixa de entrada. Uso apenas para enviar o currículo e apago seus dados em até 24 horas.": "Tu nombre y e-mail pasan por el servicio de formularios web3forms y llegan solo a mi bandeja de entrada. Los uso solo para enviar el currículum y borro tus datos en hasta 24 horas.",
+    "Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.": "Privacidad: el currículum no es público, por la LGPD. Quien lo pide informa nombre y e-mail, usados solo para enviarlo y borrados en hasta 24 horas. El sitio no usa analytics."
   }
 };

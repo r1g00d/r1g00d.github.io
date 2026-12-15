@@ -21,7 +21,7 @@
   <link rel="icon" href="assets/favicon.svg?v=5" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css?v=2">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <script src="js/boot-flag.js?v=3"></script>
 </head>
 <body>
@@ -73,7 +73,7 @@
     <a href="#contato">Contato</a>
   </nav>
   <div class="topbar__actions">
-    <a class="btn btn--solid" href="assets/curriculo.pdf" download="Joao_Victor_Rigo_Curriculo.pdf"><span class="btn__long">Baixar currículo</span><span class="btn__short">Baixar CV</span></a>
+    <button type="button" class="btn btn--solid" data-cv><span class="btn__long">Solicitar currículo</span><span class="btn__short">Solicitar CV</span></button>
     <button type="button" class="topbar__menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="topbar-nav" aria-label="Menu de navegação">
       <span class="topbar__menu-text">[menu]</span>
     </button>
@@ -310,7 +310,7 @@
       <a class="btn" href="https://www.linkedin.com/in/jvrigo/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/r1g00d" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://tryhackme.com/p/r11gg0d" target="_blank" rel="noopener">TryHackMe</a>
-      <a class="btn" href="assets/curriculo.pdf" download="Joao_Victor_Rigo_Curriculo.pdf">Baixar currículo</a>
+      <button type="button" class="btn" data-cv>Solicitar currículo</button>
     </div>
   </section>
 </main>
@@ -332,8 +332,41 @@
     </div>
   </div>
   <p class="foot__copy">[EOF] r1g0d // Red Team &amp; Pentest</p>
-  <p class="foot__copy">Privacidade: ao baixar o currículo, um aviso anônimo (origem do clique, progresso no CTF, idioma, tamanho da tela e site de origem) é enviado ao dono do site. Nenhum dado pessoal é coletado.</p>
+  <p class="foot__copy">Privacidade: o currículo não fica público, por causa da LGPD. Quem o pede informa nome e e-mail, usados só para enviá-lo e apagados em até 24 horas. O site não usa analytics.</p>
 </footer>
+
+<!-- PEDIDO DE CURRÍCULO (o PDF não fica público: LGPD) -->
+<dialog class="req" id="solicitar" aria-labelledby="req-t">
+  <div class="req__in">
+    <div class="req__form">
+      <div class="req__top">
+        <div><p class="sec__cmd" translate="no">$ ./pedir --arquivo=curriculo</p><h2 id="req-t">Solicitar currículo</h2></div>
+        <button type="button" class="req__x" aria-label="Fechar" data-close><span aria-hidden="true">&times;</span></button>
+      </div>
+      <p class="req__sub">Eu envio o PDF por e-mail em até 1 hora.</p>
+      <aside class="req__lgpd"><strong>Por que o currículo não fica para download?</strong> Ele tem dados pessoais. Por respeito à LGPD (Lei 13.709/2018), eu não o deixo público no site: envio só a quem pedir.</aside>
+      <form id="req-form" novalidate>
+        <div class="fld"><label for="r-nome">Nome</label><input id="r-nome" name="nome" autocomplete="name" maxlength="80" required><span class="err" id="e-nome" aria-live="polite"></span></div>
+        <div class="fld"><label for="r-mail">E-mail</label><input id="r-mail" name="email" type="email" autocomplete="email" maxlength="120" required><span class="err" id="e-mail" aria-live="polite"></span></div>
+        <div class="fld"><label for="r-emp">Empresa <span>(opcional)</span></label><input id="r-emp" name="empresa" autocomplete="organization" maxlength="80"></div>
+        <div class="fld"><label for="r-vaga">Para qual vaga? <span>(opcional)</span></label><textarea id="r-vaga" name="vaga" rows="2" maxlength="300"></textarea></div>
+        <div class="req__hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="err req__fail" id="req-fail" role="alert" hidden></p>
+        <div class="req__act">
+          <button type="submit" class="btn btn--solid" id="r-send" disabled>Enviar pedido</button>
+          <button type="button" class="btn" data-close>Cancelar</button>
+        </div>
+        <small>Seu nome e e-mail passam pelo serviço de formulário web3forms e chegam só à minha caixa de entrada. Uso apenas para enviar o currículo e apago seus dados em até 24 horas.</small>
+      </form>
+    </div>
+    <div class="req__ok" role="status">
+      <p class="sec__cmd" translate="no">$ echo $?</p>
+      <div class="req__done">Pedido enviado</div>
+      <p id="req-ok-p"></p>
+      <button type="button" class="btn" data-close>Fechar</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- BOTÃO VOLTAR AO TOPO -->
 <button type="button" class="btn-top" id="btn-top" aria-label="Voltar ao topo da página" title="Voltar ao topo (cd ../)">
@@ -361,7 +394,7 @@
   </div>
 </div>
 
-<script src="js/i18n.js?v=5"></script>
-<script src="js/main.js?v=6"></script>
+<script src="js/i18n.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
 </body>
 </html> 

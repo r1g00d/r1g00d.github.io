@@ -64,7 +64,7 @@
   const attrLeaves = [];
 
   (function collectI18n() {
-    const sel = ".skip, .boot__skip, header *, main *, footer *, #breach-overlay *";
+    const sel = ".skip, .boot__skip, header *, main *, footer *, #breach-overlay *, .req *";
     document.querySelectorAll(sel).forEach((el) => {
       if (el.closest("#term-out, #boot-log, #breach-log, pre, svg, script")) return;
       if (!Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) return;
@@ -523,8 +523,6 @@
   /* =========================================================
      9. COMANDOS DO TERMINAL
      ========================================================= */
-  const CV = "assets/curriculo.pdf";
-  const CV_NAME = "Joao_Victor_Rigo_Curriculo.pdf";
   const COMMANDS = {
     help() {
       const base = [
@@ -538,7 +536,7 @@
         "  nmap -sV r1g0d   " + L("skills", "skills", "habilidades"),
         "  certs             " + L("certificações e trilha", "certifications and learning path", "certificaciones y ruta"),
         "  contato           " + L("como falar comigo", "how to reach me", "cómo contactarme"),
-        "  cv                " + L("baixar currículo em PDF", "download resume (PDF)", "descargar currículum (PDF)"),
+        "  cv                " + L("solicitar currículo por e-mail", "request resume by e-mail", "solicitar currículum por e-mail"),
         "  ls                " + L("lista de arquivos", "list files", "lista de archivos"),
         "  flags             " + L("quantas flags você achou", "how many flags you found", "cuántas flags encontraste"),
         "  reset -flags      " + L("zerar progresso das flags", "reset flag progress", "reiniciar el progreso de las flags"),
@@ -664,7 +662,7 @@
         dim(L("Pronto para somar em Pentest Júnior, Red Team ou AppSec:", "Ready to join as Junior Pentester, Red Team or AppSec:", "Listo para sumar en Pentest Júnior, Red Team o AppSec:")),
         'e-mail    <a href="mailto:r11gg0d@gmail.com?subject=Oportunidade%20-%20r1g0d">r11gg0d@gmail.com</a>',
         'linkedin  <a href="https://www.linkedin.com/in/jvrigo/" target="_blank" rel="noopener">linkedin.com/in/jvrigo</a>',
-        L("currículo ", "resume    ", "currículum") + ' <a href="' + CV + '" download="' + CV_NAME + '">' + L("baixar PDF completo", "download full PDF", "descargar PDF completo") + "</a>"
+        L("currículo ", "resume    ", "currículum") + ' <a href="#solicitar" data-cv>' + L("solicitar PDF completo", "request full PDF", "solicitar PDF completo") + "</a>"
       ].join("\n");
     },
 
@@ -774,20 +772,14 @@
         'linkedin  <a href="https://www.linkedin.com/in/jvrigo/" target="_blank" rel="noopener">linkedin.com/in/jvrigo</a>',
         'github    <a href="https://github.com/r1g00d" target="_blank" rel="noopener">github.com/r1g00d</a>',
         'thm       <a href="https://tryhackme.com/p/r11gg0d" target="_blank" rel="noopener">tryhackme.com/p/r11gg0d</a>',
-        L("currículo ", "resume    ", "currículum") + ' <a href="' + CV + '" download="' + CV_NAME + '">' + L("baixar PDF", "download PDF", "descargar PDF") + "</a>"
+        L("currículo ", "resume    ", "currículum") + ' <a href="#solicitar" data-cv>' + L("solicitar PDF", "request PDF", "solicitar PDF") + "</a>"
       ].join("\n");
     },
 
     cv() {
-      notifyCvDownload("Comando 'cv' no Terminal");
-      const a = document.createElement("a");
-      a.href = CV;
-      a.download = CV_NAME;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      return L("Baixando currículo...", "Downloading resume...", "Descargando currículum...") + " " +
-        dim("(" + L("se não começar, ", "if it does not start, ", "si no empieza, ") + '<a href="' + CV + '" download="' + CV_NAME + '">' + L("clique aqui", "click here", "haz clic aquí") + "</a>)");
+      openReq();
+      return L("Abrindo o pedido de currículo...", "Opening the resume request...", "Abriendo la solicitud de currículum...") + " " +
+        dim("(" + L("o PDF não fica público (LGPD): envio por e-mail em até 1 hora", "the PDF is not public (LGPD): sent by e-mail within 1 hour", "el PDF no es público (LGPD): se envía por e-mail en hasta 1 hora") + ")");
     },
 
     clear() {
@@ -1549,48 +1541,102 @@
   }
 
   /* =========================================================
-     16. TELEMETRIA: NOTIFICAR DOWNLOAD DE CURRÍCULO POR E-MAIL
+     16. PEDIDO DE CURRÍCULO (LGPD)
+     O PDF não fica público. O visitante pede por um formulário e eu envio
+     por e-mail. Só nome, e-mail, empresa, vaga e idioma vão ao web3forms.
      ========================================================= */
-  const CV_WEBHOOK_URL = "https://api.web3forms.com/submit";
-  const CV_ACCESS_KEY = "999344be-ff34-478a-a3df-a555e7daf164";
-  let cvNotifiedInSession = false;
+  const REQ_URL = "https://api.web3forms.com/submit";
+  const REQ_KEY = "999344be-ff34-478a-a3df-a555e7daf164";
+  const reqDlg = document.getElementById("solicitar");
+  let reqOpener = null;
 
-  function notifyCvDownload(origem) {
-    if (cvNotifiedInSession || !CV_ACCESS_KEY || CV_ACCESS_KEY === "COLE_SUA_ACCESS_KEY_AQUI") return;
-    cvNotifiedInSession = true;
-
-    const payload = {
-      access_key: CV_ACCESS_KEY,
-      subject: "[r1g0d.github.io] Alguém baixou seu currículo!",
-      from_name: "r1g0d Portfolio Telemetry",
-      origem: origem,
-      modo_root: isRoot() ? "SIM (Conquistou 3/3 flags!)" : `Não (${found.length}/3 flags)`,
-      tentativas_waf: String(intrusions),
-      referrer: document.referrer || "Acesso direto",
-      idioma: navigator.language || "desconhecido",
-      tela: `${window.innerWidth}x${window.innerHeight}`,
-      horario: new Date().toLocaleString("pt-BR")
-    };
-
-    fetch(CV_WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify(payload),
-      keepalive: true
-    }).catch(() => { /* falha silenciosa se houver bloqueador */ });
+  function openReq() {
+    if (!reqDlg || typeof reqDlg.showModal !== "function") {
+      window.location.href = "mailto:r11gg0d@gmail.com?subject=" + encodeURIComponent(L("Pedido de currículo", "Resume request", "Solicitud de currículum"));
+      return;
+    }
+    reqOpener = document.activeElement;
+    reqDlg.classList.remove("is-sent");
+    if (!reqDlg.open) reqDlg.showModal();
+    const first = document.getElementById("r-nome");
+    if (first) first.focus();
   }
 
-  document.addEventListener("click", (e) => {
-    const link = e.target.closest('a[href*="curriculo.pdf"]');
-    if (!link) return;
-    const origem = link.closest(".topbar") ? "Header (Topbar)"
-      : link.closest("#contato") ? "Seção Contato"
-      : link.closest("#terminal") ? "Link dentro do Terminal"
-      : "Página";
-    notifyCvDownload(origem);
-  });
+  if (reqDlg) {
+    const form = document.getElementById("req-form");
+    const nome = document.getElementById("r-nome");
+    const mail = document.getElementById("r-mail");
+    const send = document.getElementById("r-send");
+    const fail = document.getElementById("req-fail");
+    const okP = document.getElementById("req-ok-p");
+    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const valid = () => nome.value.trim().length >= 2 && mailOk.test(mail.value.trim());
+    const refresh = () => { send.disabled = !valid(); };
+    const flag = (el, id, msg) => {
+      document.getElementById(id).textContent = msg;
+      el.closest(".fld").classList.toggle("is-bad", !!msg);
+    };
+    const checkNome = () => flag(nome, "e-nome", nome.value.trim().length < 2 ? L("Escreva seu nome.", "Enter your name.", "Escribe tu nombre.") : "");
+    const checkMail = () => flag(mail, "e-mail", mailOk.test(mail.value.trim()) ? "" : L("Informe um e-mail válido. Exemplo: nome@empresa.com", "Enter a valid e-mail. Example: name@company.com", "Indica un e-mail válido. Ejemplo: nombre@empresa.com"));
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-cv]");
+      if (!t) return;
+      e.preventDefault();
+      openReq();
+    });
+    reqDlg.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => reqDlg.close()));
+    reqDlg.addEventListener("click", (e) => { if (e.target === reqDlg) reqDlg.close(); });
+    reqDlg.addEventListener("close", () => {
+      if (reqDlg.classList.contains("is-sent")) { form.reset(); refresh(); }
+      if (reqOpener && reqOpener.focus && document.contains(reqOpener)) reqOpener.focus();
+    });
+    nome.addEventListener("input", refresh);
+    mail.addEventListener("input", refresh);
+    nome.addEventListener("blur", () => { if (nome.value) checkNome(); });
+    mail.addEventListener("blur", () => { if (mail.value) checkMail(); });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (form.website.value) return;
+      if (!valid()) { checkNome(); checkMail(); return; }
+      fail.hidden = true;
+      send.disabled = true;
+      const label = send.textContent;
+      send.textContent = L("Enviando...", "Sending...", "Enviando...");
+      try {
+        const r = await fetch(REQ_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: REQ_KEY,
+            subject: "[r1g0d.github.io] Pedido de currículo",
+            from_name: "r1g0d Portfolio",
+            name: nome.value.trim(),
+            email: mail.value.trim(),
+            empresa: form.empresa.value.trim(),
+            vaga: form.vaga.value.trim(),
+            idioma_do_site: lang,
+            botcheck: ""
+          })
+        });
+        const data = await r.json();
+        if (!r.ok || !data.success) throw new Error("send");
+        okP.textContent = "";
+        okP.append(
+          document.createTextNode(L("Vou responder em ", "I will reply to ", "Responderé a ")),
+          Object.assign(document.createElement("strong"), { textContent: mail.value.trim() }),
+          document.createTextNode(L(" com o PDF anexado.", " with the PDF attached.", " con el PDF adjunto."))
+        );
+        reqDlg.classList.add("is-sent");
+      } catch (_) {
+        fail.hidden = false;
+        fail.textContent = L("Não consegui enviar. Escreva para r11gg0d@gmail.com pedindo o currículo.", "Could not send. E-mail r11gg0d@gmail.com to ask for the resume.", "No se pudo enviar. Escribe a r11gg0d@gmail.com para pedir el currículum.");
+      } finally {
+        send.textContent = label;
+        refresh();
+      }
+    });
+  }
 
 })();

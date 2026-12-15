@@ -959,6 +959,51 @@ body.is-root .term__quick-root {
   color: var(--dim);
 }
 
+/* ---------- PEDIDO DE CURRÍCULO ---------- */
+.req {
+  --c: 16px;
+  --bc: var(--sig);
+  --cut: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  --cut-in: polygon(calc(var(--c) - 0.59px) 0, 100% 0, 100% calc(100% - var(--c) + 0.59px), calc(100% - var(--c) + 0.59px) 100%, 0 100%, 0 calc(var(--c) - 0.59px));
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  background: var(--bc);
+  color: var(--phos);
+  clip-path: var(--cut);
+  font-family: var(--f-mono);
+  overflow: auto;
+}
+.req::backdrop { background: rgba(0, 0, 0, 0.85); }
+.req__in { margin: 1px; background: #0b0a0a; clip-path: var(--cut-in); padding: 1.5rem; }
+.req__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem; }
+.req h2 { margin: 0; font-size: var(--step-1); }
+.req__x { width: 44px; height: 44px; flex: none; background: none; border: 1px solid var(--line); color: var(--dim); font: inherit; font-size: 1.25rem; cursor: pointer; transition: color 120ms, border-color 120ms; }
+.req__x:hover { color: var(--sig); border-color: var(--sig); }
+.req__sub { margin: 0 0 1rem; color: var(--dim); font-size: var(--step--1); }
+.req__lgpd { margin: 0 0 1.25rem; padding: 0.75rem 0.9rem; border-left: 2px solid var(--amber); background: #121110; font-size: 0.8125rem; line-height: 1.55; }
+.req__lgpd strong { display: block; margin-bottom: 0.2rem; color: var(--amber); }
+.fld { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+.fld label { font-size: 0.8125rem; color: var(--dim); }
+.fld label span { opacity: 0.7; }
+.fld input, .fld textarea { width: 100%; min-height: 44px; padding: 0.6rem 0.75rem; background: var(--void); border: 1px solid var(--line); color: var(--phos); font: inherit; font-size: var(--step-0); resize: vertical; }
+.fld input:focus, .fld textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: var(--cyan); }
+.fld.is-bad input { border-color: var(--sig); }
+.err { min-height: 1em; margin: 0; color: var(--sig); font-size: 0.8125rem; }
+.req__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.req__act { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.req__act .btn { min-height: 44px; }
+.req__act .btn[disabled] { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
+.req small { display: block; margin-top: 1rem; color: var(--dim); font-size: 0.75rem; line-height: 1.5; }
+.req__ok { display: none; }
+.req.is-sent .req__form { display: none; }
+.req.is-sent .req__ok { display: block; }
+.req__done { margin: 0 0 0.75rem; font-family: var(--f-crt); font-size: 2.5rem; line-height: 1; color: #3ddc84; }
+.req__ok p { color: var(--phos); }
+.req__ok .btn { min-height: 44px; margin-top: 0.5rem; }
+@media (prefers-reduced-motion: reduce) { .req__x, .req .btn { transition: none; } }
+
 /* ---------- BOTÃO VOLTAR AO TOPO ---------- */
 .btn-top {
   position: fixed;
